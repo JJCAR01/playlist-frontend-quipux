@@ -1,0 +1,41 @@
+<div class="container mt-4">
+  <h2>Crear Nueva Lista de Reproducción</h2>
+
+  <form [formGroup]="playlistForm" (ngSubmit)="onSubmit()">
+
+    <div class="mb-3">
+      <label for="name" class="form-label">Nombre</label>
+      <input type="text" id="name" class="form-control" formControlName="name">
+      <div *ngIf="playlistForm.get('name')?.invalid && playlistForm.get('name')?.touched" class="text-danger mt-1">
+        El nombre de la lista es obligatorio.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Descripción</label>
+      <textarea id="description" class="form-control" formControlName="description" rows="3"></textarea>
+    </div>
+
+    <hr>
+
+    <h3>Canciones</h3>
+    <div formArrayName="songs">
+      <div *ngFor="let song of songs.controls; let i=index" [formGroupName]="i" class="song-item mb-3 p-3 border rounded">
+        <h5>Canción #{{ i + 1 }}</h5>
+        <div class="row g-3">
+          <div class="col-md-6"><input class="form-control" placeholder="Titulo" formControlName="title"></div>
+          <div class="col-md-6"><input class="form-control" placeholder="Artista" formControlName="artist"></div>
+          <div class="col-md-4"><input class="form-control" placeholder="Álbum" formControlName="album"></div>
+          <div class="col-md-4"><input class="form-control" placeholder="Año" formControlName="anno"></div>
+          <div class="col-md-4"><input class="form-control" placeholder="Género" formControlName="genre"></div>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-secondary me-2" (click)="addSong()">
+      <i class="bi bi-plus-circle"></i> Añadir Canción
+    </button>
+    <button type="submit" class="btn btn-primary" [disabled]="playlistForm.invalid">Guardar Lista</button>
+    <a routerLink="/lists" class="btn btn-link">Cancelar</a>
+  </form>
+</div>

@@ -1,0 +1,41 @@
+<div class="container mt-4">
+  <h2>Buscar Lista de Reproducción</h2>
+
+  <form [formGroup]="searchForm" (ngSubmit)="onSearch()" class="d-flex mb-3">
+    <input
+      type="text"
+      class="form-control me-2"
+      formControlName="name"
+      placeholder="Nombre de la lista..."
+    >
+    <button type="submit" class="btn btn-primary">
+      🔍 Buscar
+    </button>
+  </form>
+
+
+
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="playlist" class="card shadow-sm">
+    <div class="card-body">
+      <h4 class="card-title">{{ playlist.name }}</h4>
+      <p class="text-muted">{{ playlist.description }}</p>
+
+      <ul class="list-group list-group-flush">
+        <li *ngFor="let song of playlist.songs" class="list-group-item">
+          <div>
+            <strong>{{ song.title }}</strong>
+            <span class="text-muted"> — {{ song.artist }}</span><br>
+            <small>
+              🎵 {{ song.album }} | 📅 {{ song.anno }} | 🎼 {{ song.genre }}
+            </small>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
